@@ -1,9 +1,9 @@
 import type { CanvasRenderingContext2D } from "nsh";
-import intactG from "../assets/letters/letters_intact.png";
-import intactY from "../assets/letters/letters_gold.png";
-import slabsG from "../assets/letters/slabs_graphite.png";
-import slabsY from "../assets/letters/slabs_gold.png";
-import debrisImg from "../assets/letters/debris.png";
+import intactG from "../assets/letters/letters_intact.webp";
+import intactY from "../assets/letters/letters_gold.webp";
+import slabsG from "../assets/letters/slabs_graphite.webp";
+import slabsY from "../assets/letters/slabs_gold.webp";
+import debrisImg from "../assets/letters/debris.webp";
 import { DEBRIS, GLYPHS } from "./glyphMeta";
 import type { DebrisTile, GlyphEntry, GlyphTile, SlabTile } from "./glyphMeta";
 

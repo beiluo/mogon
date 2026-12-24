@@ -8,7 +8,7 @@
       "states": {
         "idle": {
           "state": "idle",
-          "file": "inferno-drake/idle.png",
+          "file": "inferno-drake/idle.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 6,
@@ -21,7 +21,7 @@
         },
         "attack": {
           "state": "attack",
-          "file": "inferno-drake/attack.png",
+          "file": "inferno-drake/attack.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 6,
@@ -34,7 +34,7 @@
         },
         "hit": {
           "state": "hit",
-          "file": "inferno-drake/hit.png",
+          "file": "inferno-drake/hit.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 4,
@@ -47,7 +47,7 @@
         },
         "death": {
           "state": "death",
-          "file": "inferno-drake/death.png",
+          "file": "inferno-drake/death.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 6,
@@ -59,15 +59,15 @@
           "atlasHeight": 1280
         }
       },
-      "updatedAt": "2026-12-23T09:09:19.703280+00:00",
-      "portraitFile": "inferno-drake/portrait.png"
+      "updatedAt": "2026-12-24T12:59:03.559657+00:00",
+      "portraitFile": "inferno-drake/portrait.webp"
     },
     "frostfang-wolf": {
       "id": "frostfang-wolf",
       "states": {
         "idle": {
           "state": "idle",
-          "file": "frostfang-wolf/idle.png",
+          "file": "frostfang-wolf/idle.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 6,
@@ -80,7 +80,7 @@
         },
         "attack": {
           "state": "attack",
-          "file": "frostfang-wolf/attack.png",
+          "file": "frostfang-wolf/attack.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 6,
@@ -93,7 +93,7 @@
         },
         "hit": {
           "state": "hit",
-          "file": "frostfang-wolf/hit.png",
+          "file": "frostfang-wolf/hit.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 4,
@@ -106,7 +106,7 @@
         },
         "death": {
           "state": "death",
-          "file": "frostfang-wolf/death.png",
+          "file": "frostfang-wolf/death.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 6,
@@ -118,15 +118,15 @@
           "atlasHeight": 1280
         }
       },
-      "updatedAt": "2026-12-23T09:09:19.704279+00:00",
-      "portraitFile": "frostfang-wolf/portrait.png"
+      "updatedAt": "2026-12-24T12:59:03.560657+00:00",
+      "portraitFile": "frostfang-wolf/portrait.webp"
     },
     "volt-lion": {
       "id": "volt-lion",
       "states": {
         "idle": {
           "state": "idle",
-          "file": "volt-lion/idle.png",
+          "file": "volt-lion/idle.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 6,
@@ -139,7 +139,7 @@
         },
         "attack": {
           "state": "attack",
-          "file": "volt-lion/attack.png",
+          "file": "volt-lion/attack.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 6,
@@ -152,7 +152,7 @@
         },
         "hit": {
           "state": "hit",
-          "file": "volt-lion/hit.png",
+          "file": "volt-lion/hit.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 4,
@@ -165,7 +165,7 @@
         },
         "death": {
           "state": "death",
-          "file": "volt-lion/death.png",
+          "file": "volt-lion/death.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 6,
@@ -177,15 +177,15 @@
           "atlasHeight": 1280
         }
       },
-      "updatedAt": "2026-12-23T09:09:19.704279+00:00",
-      "portraitFile": "volt-lion/portrait.png"
+      "updatedAt": "2026-12-24T12:59:03.560657+00:00",
+      "portraitFile": "volt-lion/portrait.webp"
     },
     "bramble-phantom": {
       "id": "bramble-phantom",
       "states": {
         "idle": {
           "state": "idle",
-          "file": "bramble-phantom/idle.png",
+          "file": "bramble-phantom/idle.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 6,
@@ -198,7 +198,7 @@
         },
         "attack": {
           "state": "attack",
-          "file": "bramble-phantom/attack.png",
+          "file": "bramble-phantom/attack.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 6,
@@ -211,7 +211,7 @@
         },
         "hit": {
           "state": "hit",
-          "file": "bramble-phantom/hit.png",
+          "file": "bramble-phantom/hit.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 4,
@@ -224,7 +224,7 @@
         },
         "death": {
           "state": "death",
-          "file": "bramble-phantom/death.png",
+          "file": "bramble-phantom/death.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 6,
@@ -236,15 +236,15 @@
           "atlasHeight": 1280
         }
       },
-      "updatedAt": "2026-12-23T09:09:19.704279+00:00",
-      "portraitFile": "bramble-phantom/portrait.png"
+      "updatedAt": "2026-12-24T12:59:03.560657+00:00",
+      "portraitFile": "bramble-phantom/portrait.webp"
     },
     "astral-golem": {
       "id": "astral-golem",
       "states": {
         "idle": {
           "state": "idle",
-          "file": "astral-golem/idle.png",
+          "file": "astral-golem/idle.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 6,
@@ -257,7 +257,7 @@
         },
         "attack": {
           "state": "attack",
-          "file": "astral-golem/attack.png",
+          "file": "astral-golem/attack.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 6,
@@ -270,7 +270,7 @@
         },
         "hit": {
           "state": "hit",
-          "file": "astral-golem/hit.png",
+          "file": "astral-golem/hit.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 4,
@@ -283,7 +283,7 @@
         },
         "death": {
           "state": "death",
-          "file": "astral-golem/death.png",
+          "file": "astral-golem/death.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 6,
@@ -295,15 +295,15 @@
           "atlasHeight": 1280
         }
       },
-      "updatedAt": "2026-12-23T09:09:19.704279+00:00",
-      "portraitFile": "astral-golem/portrait.png"
+      "updatedAt": "2026-12-24T12:59:03.560657+00:00",
+      "portraitFile": "astral-golem/portrait.webp"
     },
     "dune-scarab": {
       "id": "dune-scarab",
       "states": {
         "idle": {
           "state": "idle",
-          "file": "dune-scarab/idle.png",
+          "file": "dune-scarab/idle.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 6,
@@ -316,7 +316,7 @@
         },
         "attack": {
           "state": "attack",
-          "file": "dune-scarab/attack.png",
+          "file": "dune-scarab/attack.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 6,
@@ -329,7 +329,7 @@
         },
         "hit": {
           "state": "hit",
-          "file": "dune-scarab/hit.png",
+          "file": "dune-scarab/hit.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 4,
@@ -342,7 +342,7 @@
         },
         "death": {
           "state": "death",
-          "file": "dune-scarab/death.png",
+          "file": "dune-scarab/death.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 6,
@@ -354,15 +354,15 @@
           "atlasHeight": 1280
         }
       },
-      "updatedAt": "2026-12-23T09:09:19.704279+00:00",
-      "portraitFile": "dune-scarab/portrait.png"
+      "updatedAt": "2026-12-24T12:59:03.560657+00:00",
+      "portraitFile": "dune-scarab/portrait.webp"
     },
     "abyssal-leviathan": {
       "id": "abyssal-leviathan",
       "states": {
         "idle": {
           "state": "idle",
-          "file": "abyssal-leviathan/idle.png",
+          "file": "abyssal-leviathan/idle.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 6,
@@ -375,7 +375,7 @@
         },
         "attack": {
           "state": "attack",
-          "file": "abyssal-leviathan/attack.png",
+          "file": "abyssal-leviathan/attack.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 6,
@@ -388,7 +388,7 @@
         },
         "hit": {
           "state": "hit",
-          "file": "abyssal-leviathan/hit.png",
+          "file": "abyssal-leviathan/hit.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 4,
@@ -401,7 +401,7 @@
         },
         "death": {
           "state": "death",
-          "file": "abyssal-leviathan/death.png",
+          "file": "abyssal-leviathan/death.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 6,
@@ -413,15 +413,15 @@
           "atlasHeight": 1280
         }
       },
-      "updatedAt": "2026-12-23T09:09:19.705278+00:00",
-      "portraitFile": "abyssal-leviathan/portrait.png"
+      "updatedAt": "2026-12-24T12:59:03.561657+00:00",
+      "portraitFile": "abyssal-leviathan/portrait.webp"
     },
     "umbra-batlord": {
       "id": "umbra-batlord",
       "states": {
         "idle": {
           "state": "idle",
-          "file": "umbra-batlord/idle.png",
+          "file": "umbra-batlord/idle.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 6,
@@ -434,7 +434,7 @@
         },
         "attack": {
           "state": "attack",
-          "file": "umbra-batlord/attack.png",
+          "file": "umbra-batlord/attack.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 6,
@@ -447,7 +447,7 @@
         },
         "hit": {
           "state": "hit",
-          "file": "umbra-batlord/hit.png",
+          "file": "umbra-batlord/hit.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 4,
@@ -460,7 +460,7 @@
         },
         "death": {
           "state": "death",
-          "file": "umbra-batlord/death.png",
+          "file": "umbra-batlord/death.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 6,
@@ -472,15 +472,15 @@
           "atlasHeight": 1280
         }
       },
-      "updatedAt": "2026-12-23T09:09:19.705278+00:00",
-      "portraitFile": "umbra-batlord/portrait.png"
+      "updatedAt": "2026-12-24T12:59:03.561657+00:00",
+      "portraitFile": "umbra-batlord/portrait.webp"
     },
     "magma-colossus": {
       "id": "magma-colossus",
       "states": {
         "idle": {
           "state": "idle",
-          "file": "magma-colossus/idle.png",
+          "file": "magma-colossus/idle.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 6,
@@ -493,7 +493,7 @@
         },
         "attack": {
           "state": "attack",
-          "file": "magma-colossus/attack.png",
+          "file": "magma-colossus/attack.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 6,
@@ -506,7 +506,7 @@
         },
         "hit": {
           "state": "hit",
-          "file": "magma-colossus/hit.png",
+          "file": "magma-colossus/hit.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 4,
@@ -519,7 +519,7 @@
         },
         "death": {
           "state": "death",
-          "file": "magma-colossus/death.png",
+          "file": "magma-colossus/death.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 6,
@@ -531,15 +531,15 @@
           "atlasHeight": 1280
         }
       },
-      "updatedAt": "2026-12-23T09:09:19.705787+00:00",
-      "portraitFile": "magma-colossus/portrait.png"
+      "updatedAt": "2026-12-24T12:59:03.561657+00:00",
+      "portraitFile": "magma-colossus/portrait.webp"
     },
     "prism-kitsune": {
       "id": "prism-kitsune",
       "states": {
         "idle": {
           "state": "idle",
-          "file": "prism-kitsune/idle.png",
+          "file": "prism-kitsune/idle.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 6,
@@ -552,7 +552,7 @@
         },
         "attack": {
           "state": "attack",
-          "file": "prism-kitsune/attack.png",
+          "file": "prism-kitsune/attack.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 6,
@@ -565,7 +565,7 @@
         },
         "hit": {
           "state": "hit",
-          "file": "prism-kitsune/hit.png",
+          "file": "prism-kitsune/hit.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 4,
@@ -578,7 +578,7 @@
         },
         "death": {
           "state": "death",
-          "file": "prism-kitsune/death.png",
+          "file": "prism-kitsune/death.webp",
           "frameWidth": 320,
           "frameHeight": 320,
           "cols": 6,
@@ -590,8 +590,8 @@
           "atlasHeight": 1280
         }
       },
-      "updatedAt": "2026-12-23T09:09:19.705787+00:00",
-      "portraitFile": "prism-kitsune/portrait.png"
+      "updatedAt": "2026-12-24T12:59:03.561657+00:00",
+      "portraitFile": "prism-kitsune/portrait.webp"
     }
   }
 }

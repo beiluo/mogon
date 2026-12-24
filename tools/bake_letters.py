@@ -401,11 +401,11 @@ def main():
     img_sy, rects_sy = pack_atlas(slabs_y)
     img_db, rects_db = pack_atlas(debris)
 
-    img_ig.save(os.path.join(OUT_DIR, "letters_intact.png"), optimize=True)
-    img_iy.save(os.path.join(OUT_DIR, "letters_gold.png"), optimize=True)
-    img_sg.save(os.path.join(OUT_DIR, "slabs_graphite.png"), optimize=True)
-    img_sy.save(os.path.join(OUT_DIR, "slabs_gold.png"), optimize=True)
-    img_db.save(os.path.join(OUT_DIR, "debris.png"), optimize=True)
+    img_ig.save(os.path.join(OUT_DIR, "letters_intact.webp"), format="WEBP", quality=88, method=6)
+    img_iy.save(os.path.join(OUT_DIR, "letters_gold.webp"), format="WEBP", quality=88, method=6)
+    img_sg.save(os.path.join(OUT_DIR, "slabs_graphite.webp"), format="WEBP", quality=88, method=6)
+    img_sy.save(os.path.join(OUT_DIR, "slabs_gold.webp"), format="WEBP", quality=88, method=6)
+    img_db.save(os.path.join(OUT_DIR, "debris.webp"), format="WEBP", quality=88, method=6)
 
     for ch, entry in meta.items():
         r = rects_ig[ch]
@@ -466,10 +466,10 @@ def main():
         f.write("\n".join(lines) + "\n")
 
     total = sum(os.path.getsize(os.path.join(OUT_DIR, n)) for n in (
-        "letters_intact.png", "letters_gold.png", "slabs_graphite.png", "slabs_gold.png", "debris.png"))
+        "letters_intact.webp", "letters_gold.webp", "slabs_graphite.webp", "slabs_gold.webp", "debris.webp"))
     print("Baked 26 glyphs + 24 debris chunks.")
     print("Atlas sizes:", img_ig.size, img_iy.size, img_sg.size, img_sy.size, img_db.size)
-    print("Total PNG bytes:", total)
+    print("Total WebP bytes:", total)
 
 
 if __name__ == "__main__":
