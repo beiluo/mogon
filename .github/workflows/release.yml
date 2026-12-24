@@ -27,7 +27,7 @@ concurrency:
 jobs:
   build-macos:
     name: Package macOS (Universal)
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
