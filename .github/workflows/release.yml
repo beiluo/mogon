@@ -27,7 +27,7 @@ concurrency:
 jobs:
   build-macos:
     name: Package macOS (Universal)
-    runs-on: macos-15
+    runs-on: macos-14
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -39,6 +39,19 @@ jobs:
 
       - name: Setup NSH
         uses: native-shell/setup-nsh@v1
+
+      - name: Cache Cargo & NSH build artifacts (macOS)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/.nsh
+            .nsh/cache
+            target
+          key: ${{ runner.os }}-nsh-cargo-${{ hashFiles('nsh.json') }}
+          restore-keys: |
+            ${{ runner.os }}-nsh-cargo-
 
       - name: Check and test
         run: |
@@ -101,6 +114,19 @@ jobs:
 
       - name: Setup NSH
         uses: native-shell/setup-nsh@v1
+
+      - name: Cache Cargo & NSH build artifacts (Windows)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/AppData/Local/nsh
+            .nsh/cache
+            target
+          key: ${{ runner.os }}-nsh-cargo-${{ hashFiles('nsh.json') }}
+          restore-keys: |
+            ${{ runner.os }}-nsh-cargo-
 
       - name: Ensure Inno Setup 6 is installed
         shell: pwsh
