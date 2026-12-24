@@ -1,0 +1,25 @@
+# NSH & Build outputs
+.nsh/
+target/
+node_modules/
+
+# Python cache
+**/__pycache__/
+*.pyc
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log
+
+# Secrets & local environment
+env.txt
+.env
+.env.*
+
+# Local prototype, sample footage, raw AI assets & vendor API docs
+锻词 · 默写抽查.html
+idle2-t1-muse.mp4
+muse-image-2.md
+muse-video-2.md
+assets/monsters/raw/

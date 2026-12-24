@@ -1,0 +1,256 @@
+name: Release (Windows & macOS)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Version tag (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+        type: string
+      publish_release:
+        description: "Publish to GitHub Releases (unchecked = downloadable Actions artifacts only)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  build-macos:
+    name: Package macOS (Universal)
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Rust targets for Universal macOS
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-apple-darwin,aarch64-apple-darwin
+
+      - name: Setup NSH
+        uses: native-shell/setup-nsh@v1
+
+      - name: Check and test
+        run: |
+          nsh --version
+          nsh check
+          nsh test
+
+      - name: Package macOS Universal app
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+          LANG: en_US.UTF-8
+          LC_ALL: en_US.UTF-8
+        run: |
+          set -euo pipefail
+          VERSION="${TAG#v}"
+          if [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([+-].+)?$ ]]; then
+            nsh package --target macos --arch universal --sign - --app-version "$VERSION"
+          else
+            nsh package --target macos --arch universal --sign -
+          fi
+
+      - name: Archive macOS app and checksum
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+          LANG: en_US.UTF-8
+          LC_ALL: en_US.UTF-8
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          cd .nsh/out
+          VERSION="${TAG#v}"
+          apps=( *.app )
+          if [ "${#apps[@]}" -eq 0 ]; then
+            echo "No .app bundle produced in .nsh/out" >&2
+            ls -la
+            exit 1
+          fi
+          APP_BUNDLE="${apps[0]}"
+          ZIP="MOGONG-${VERSION}-macos-universal.zip"
+          mkdir -p ../../release-artifacts/macos
+          ditto -c -k --sequesterRsrc --keepParent "$APP_BUNDLE" "../../release-artifacts/macos/$ZIP"
+          cd ../../release-artifacts/macos
+          shasum -a 256 "$ZIP" > SHA256SUMS-macos.txt
+          cat SHA256SUMS-macos.txt
+
+      - name: Upload macOS build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mogong-macos
+          path: release-artifacts/macos/
+          if-no-files-found: error
+          retention-days: 14
+
+  build-windows:
+    name: Package Windows (x64)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup NSH
+        uses: native-shell/setup-nsh@v1
+
+      - name: Ensure Inno Setup 6 is installed
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $candidates = @(
+            "C:\Program Files (x86)\Inno Setup 6\ISCC.exe",
+            "C:\Program Files\Inno Setup 6\ISCC.exe",
+            "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe"
+          )
+          $iscc = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc -and -not (Get-Command iscc -ErrorAction SilentlyContinue)) {
+            Write-Host "Installing Inno Setup 6 via Chocolatey..."
+            choco install innosetup -y --no-progress
+            $iscc = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          }
+          if ($iscc) {
+            $dir = Split-Path -Parent $iscc
+            "$dir" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+            Write-Host "Using Inno Setup compiler: $iscc"
+          }
+
+      - name: Check NSH CLI & TypeScript
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $PSNativeCommandUseErrorActionPreference = $true
+          nsh --version
+          nsh check
+
+      - name: Run automated tests
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $PSNativeCommandUseErrorActionPreference = $true
+          nsh test
+
+      - name: Package Windows app
+        shell: pwsh
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+          $OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+          $version = $env:TAG -replace '^v', ''
+          $args = @("package", "--target", "windows")
+          if ($version -match '^\d+\.\d+\.\d+([+-].+)?$') {
+            $args += @("--app-version", $version)
+          }
+          & nsh @args
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Archive Windows zip, installer, and checksum
+        shell: pwsh
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+          $OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+          $version = $env:TAG -replace '^v', ''
+          $outDir = Resolve-Path ".nsh/out"
+          $stageDir = Join-Path (Get-Location) "release-artifacts/windows"
+          New-Item -ItemType Directory -Path $stageDir -Force | Out-Null
+
+          $zipName = "MOGONG-$version-windows-x64.zip"
+          $zipDest = Join-Path $stageDir $zipName
+          $builtZip = Get-ChildItem -Path $outDir -File -Filter "*.zip" | Where-Object { $_.Name -notlike "MOGONG-*" } | Select-Object -First 1
+          if ($builtZip) {
+            Copy-Item -LiteralPath $builtZip.FullName -Destination $zipDest -Force
+          } else {
+            $appDir = Get-ChildItem -Path $outDir -Directory | Select-Object -First 1
+            if (-not $appDir) { throw "No packaged Windows app directory or zip found in .nsh/out" }
+            Compress-Archive -Path (Join-Path $appDir.FullName "*") -DestinationPath $zipDest -Force
+          }
+
+          $files = @($zipName)
+          $builtSetup = Get-ChildItem -Path $outDir -File -Filter "*-setup.exe" | Where-Object { $_.Name -notlike "MOGONG-*" } | Select-Object -First 1
+          if ($builtSetup) {
+            $setupName = "MOGONG-$version-windows-setup.exe"
+            Copy-Item -LiteralPath $builtSetup.FullName -Destination (Join-Path $stageDir $setupName) -Force
+            $files += $setupName
+          } else {
+            Write-Warning "No *-setup.exe produced by Inno Setup; shipping portable .zip only."
+          }
+
+          Set-Location $stageDir
+          $hashes = foreach ($f in $files) {
+            $h = (Get-FileHash -Algorithm SHA256 -LiteralPath $f).Hash.ToLower()
+            "$h  $f"
+          }
+          $hashes | Set-Content -Encoding utf8NoBOM SHA256SUMS-windows.txt
+          Get-Content SHA256SUMS-windows.txt
+
+      - name: Upload Windows build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mogong-windows
+          path: release-artifacts/windows/
+          if-no-files-found: error
+          retention-days: 14
+
+  publish-release:
+    name: Publish GitHub Release
+    runs-on: ubuntu-latest
+    needs: [build-macos, build-windows]
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.publish_release == true
+    steps:
+      - name: Download macOS artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: mogong-macos
+          path: dist
+
+      - name: Download Windows artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: mogong-windows
+          path: dist
+
+      - name: Merge checksums and publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          cd dist
+          cat SHA256SUMS-windows.txt SHA256SUMS-macos.txt > SHA256SUMS.txt
+          rm -f SHA256SUMS-windows.txt SHA256SUMS-macos.txt
+          ls -la
+          cat SHA256SUMS.txt
+
+          NOTES=$(cat <<EOF
+          ## 墨攻 MOGONG ${TAG}
+
+          ### 下载说明
+          - **Windows 10/11**：下载 \`MOGONG-${TAG#v}-windows-setup.exe\` 安装，或下载 \`MOGONG-${TAG#v}-windows-x64.zip\` 解压即玩。
+          - **macOS 14+（Apple Silicon & Intel 通用）**：下载 \`MOGONG-${TAG#v}-macos-universal.zip\` 解压运行 \`墨攻.app\`。
+
+          > **macOS 首次打开提示**：由于采用 ad-hoc 签名，首次打开请右键点击 \`墨攻.app\` → 打开，或在终端执行：
+          > \`\`\`bash
+          > xattr -dr com.apple.quarantine 墨攻.app
+          > \`\`\`
+          EOF
+          )
+
+          if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
+              --title "墨攻 MOGONG ${TAG}" \
+              --notes "$NOTES"
+          fi
+          gh release upload "$TAG" * --repo "$GITHUB_REPOSITORY" --clobber

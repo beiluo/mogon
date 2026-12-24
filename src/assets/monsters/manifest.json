@@ -1,0 +1,597 @@
+{
+  "version": 1,
+  "frameWidth": 320,
+  "frameHeight": 320,
+  "monsters": {
+    "inferno-drake": {
+      "id": "inferno-drake",
+      "states": {
+        "idle": {
+          "state": "idle",
+          "file": "inferno-drake/idle.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 6,
+          "rows": 6,
+          "frameCount": 36,
+          "fps": 12,
+          "loop": true,
+          "atlasWidth": 1920,
+          "atlasHeight": 1920
+        },
+        "attack": {
+          "state": "attack",
+          "file": "inferno-drake/attack.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 6,
+          "rows": 4,
+          "frameCount": 24,
+          "fps": 16,
+          "loop": false,
+          "atlasWidth": 1920,
+          "atlasHeight": 1280
+        },
+        "hit": {
+          "state": "hit",
+          "file": "inferno-drake/hit.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 4,
+          "rows": 4,
+          "frameCount": 16,
+          "fps": 18,
+          "loop": false,
+          "atlasWidth": 1280,
+          "atlasHeight": 1280
+        },
+        "death": {
+          "state": "death",
+          "file": "inferno-drake/death.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 6,
+          "rows": 4,
+          "frameCount": 24,
+          "fps": 12,
+          "loop": false,
+          "atlasWidth": 1920,
+          "atlasHeight": 1280
+        }
+      },
+      "updatedAt": "2026-12-23T09:09:19.703280+00:00",
+      "portraitFile": "inferno-drake/portrait.png"
+    },
+    "frostfang-wolf": {
+      "id": "frostfang-wolf",
+      "states": {
+        "idle": {
+          "state": "idle",
+          "file": "frostfang-wolf/idle.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 6,
+          "rows": 6,
+          "frameCount": 36,
+          "fps": 12,
+          "loop": true,
+          "atlasWidth": 1920,
+          "atlasHeight": 1920
+        },
+        "attack": {
+          "state": "attack",
+          "file": "frostfang-wolf/attack.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 6,
+          "rows": 4,
+          "frameCount": 24,
+          "fps": 16,
+          "loop": false,
+          "atlasWidth": 1920,
+          "atlasHeight": 1280
+        },
+        "hit": {
+          "state": "hit",
+          "file": "frostfang-wolf/hit.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 4,
+          "rows": 4,
+          "frameCount": 16,
+          "fps": 18,
+          "loop": false,
+          "atlasWidth": 1280,
+          "atlasHeight": 1280
+        },
+        "death": {
+          "state": "death",
+          "file": "frostfang-wolf/death.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 6,
+          "rows": 4,
+          "frameCount": 24,
+          "fps": 12,
+          "loop": false,
+          "atlasWidth": 1920,
+          "atlasHeight": 1280
+        }
+      },
+      "updatedAt": "2026-12-23T09:09:19.704279+00:00",
+      "portraitFile": "frostfang-wolf/portrait.png"
+    },
+    "volt-lion": {
+      "id": "volt-lion",
+      "states": {
+        "idle": {
+          "state": "idle",
+          "file": "volt-lion/idle.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 6,
+          "rows": 6,
+          "frameCount": 36,
+          "fps": 12,
+          "loop": true,
+          "atlasWidth": 1920,
+          "atlasHeight": 1920
+        },
+        "attack": {
+          "state": "attack",
+          "file": "volt-lion/attack.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 6,
+          "rows": 4,
+          "frameCount": 24,
+          "fps": 16,
+          "loop": false,
+          "atlasWidth": 1920,
+          "atlasHeight": 1280
+        },
+        "hit": {
+          "state": "hit",
+          "file": "volt-lion/hit.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 4,
+          "rows": 4,
+          "frameCount": 16,
+          "fps": 18,
+          "loop": false,
+          "atlasWidth": 1280,
+          "atlasHeight": 1280
+        },
+        "death": {
+          "state": "death",
+          "file": "volt-lion/death.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 6,
+          "rows": 4,
+          "frameCount": 24,
+          "fps": 12,
+          "loop": false,
+          "atlasWidth": 1920,
+          "atlasHeight": 1280
+        }
+      },
+      "updatedAt": "2026-12-23T09:09:19.704279+00:00",
+      "portraitFile": "volt-lion/portrait.png"
+    },
+    "bramble-phantom": {
+      "id": "bramble-phantom",
+      "states": {
+        "idle": {
+          "state": "idle",
+          "file": "bramble-phantom/idle.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 6,
+          "rows": 6,
+          "frameCount": 36,
+          "fps": 12,
+          "loop": true,
+          "atlasWidth": 1920,
+          "atlasHeight": 1920
+        },
+        "attack": {
+          "state": "attack",
+          "file": "bramble-phantom/attack.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 6,
+          "rows": 4,
+          "frameCount": 24,
+          "fps": 16,
+          "loop": false,
+          "atlasWidth": 1920,
+          "atlasHeight": 1280
+        },
+        "hit": {
+          "state": "hit",
+          "file": "bramble-phantom/hit.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 4,
+          "rows": 4,
+          "frameCount": 16,
+          "fps": 18,
+          "loop": false,
+          "atlasWidth": 1280,
+          "atlasHeight": 1280
+        },
+        "death": {
+          "state": "death",
+          "file": "bramble-phantom/death.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 6,
+          "rows": 4,
+          "frameCount": 24,
+          "fps": 12,
+          "loop": false,
+          "atlasWidth": 1920,
+          "atlasHeight": 1280
+        }
+      },
+      "updatedAt": "2026-12-23T09:09:19.704279+00:00",
+      "portraitFile": "bramble-phantom/portrait.png"
+    },
+    "astral-golem": {
+      "id": "astral-golem",
+      "states": {
+        "idle": {
+          "state": "idle",
+          "file": "astral-golem/idle.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 6,
+          "rows": 6,
+          "frameCount": 36,
+          "fps": 12,
+          "loop": true,
+          "atlasWidth": 1920,
+          "atlasHeight": 1920
+        },
+        "attack": {
+          "state": "attack",
+          "file": "astral-golem/attack.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 6,
+          "rows": 4,
+          "frameCount": 24,
+          "fps": 16,
+          "loop": false,
+          "atlasWidth": 1920,
+          "atlasHeight": 1280
+        },
+        "hit": {
+          "state": "hit",
+          "file": "astral-golem/hit.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 4,
+          "rows": 4,
+          "frameCount": 16,
+          "fps": 18,
+          "loop": false,
+          "atlasWidth": 1280,
+          "atlasHeight": 1280
+        },
+        "death": {
+          "state": "death",
+          "file": "astral-golem/death.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 6,
+          "rows": 4,
+          "frameCount": 24,
+          "fps": 12,
+          "loop": false,
+          "atlasWidth": 1920,
+          "atlasHeight": 1280
+        }
+      },
+      "updatedAt": "2026-12-23T09:09:19.704279+00:00",
+      "portraitFile": "astral-golem/portrait.png"
+    },
+    "dune-scarab": {
+      "id": "dune-scarab",
+      "states": {
+        "idle": {
+          "state": "idle",
+          "file": "dune-scarab/idle.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 6,
+          "rows": 6,
+          "frameCount": 36,
+          "fps": 12,
+          "loop": true,
+          "atlasWidth": 1920,
+          "atlasHeight": 1920
+        },
+        "attack": {
+          "state": "attack",
+          "file": "dune-scarab/attack.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 6,
+          "rows": 4,
+          "frameCount": 24,
+          "fps": 16,
+          "loop": false,
+          "atlasWidth": 1920,
+          "atlasHeight": 1280
+        },
+        "hit": {
+          "state": "hit",
+          "file": "dune-scarab/hit.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 4,
+          "rows": 4,
+          "frameCount": 16,
+          "fps": 18,
+          "loop": false,
+          "atlasWidth": 1280,
+          "atlasHeight": 1280
+        },
+        "death": {
+          "state": "death",
+          "file": "dune-scarab/death.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 6,
+          "rows": 4,
+          "frameCount": 24,
+          "fps": 12,
+          "loop": false,
+          "atlasWidth": 1920,
+          "atlasHeight": 1280
+        }
+      },
+      "updatedAt": "2026-12-23T09:09:19.704279+00:00",
+      "portraitFile": "dune-scarab/portrait.png"
+    },
+    "abyssal-leviathan": {
+      "id": "abyssal-leviathan",
+      "states": {
+        "idle": {
+          "state": "idle",
+          "file": "abyssal-leviathan/idle.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 6,
+          "rows": 6,
+          "frameCount": 36,
+          "fps": 12,
+          "loop": true,
+          "atlasWidth": 1920,
+          "atlasHeight": 1920
+        },
+        "attack": {
+          "state": "attack",
+          "file": "abyssal-leviathan/attack.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 6,
+          "rows": 4,
+          "frameCount": 24,
+          "fps": 16,
+          "loop": false,
+          "atlasWidth": 1920,
+          "atlasHeight": 1280
+        },
+        "hit": {
+          "state": "hit",
+          "file": "abyssal-leviathan/hit.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 4,
+          "rows": 4,
+          "frameCount": 16,
+          "fps": 18,
+          "loop": false,
+          "atlasWidth": 1280,
+          "atlasHeight": 1280
+        },
+        "death": {
+          "state": "death",
+          "file": "abyssal-leviathan/death.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 6,
+          "rows": 4,
+          "frameCount": 24,
+          "fps": 12,
+          "loop": false,
+          "atlasWidth": 1920,
+          "atlasHeight": 1280
+        }
+      },
+      "updatedAt": "2026-12-23T09:09:19.705278+00:00",
+      "portraitFile": "abyssal-leviathan/portrait.png"
+    },
+    "umbra-batlord": {
+      "id": "umbra-batlord",
+      "states": {
+        "idle": {
+          "state": "idle",
+          "file": "umbra-batlord/idle.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 6,
+          "rows": 6,
+          "frameCount": 36,
+          "fps": 12,
+          "loop": true,
+          "atlasWidth": 1920,
+          "atlasHeight": 1920
+        },
+        "attack": {
+          "state": "attack",
+          "file": "umbra-batlord/attack.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 6,
+          "rows": 4,
+          "frameCount": 24,
+          "fps": 16,
+          "loop": false,
+          "atlasWidth": 1920,
+          "atlasHeight": 1280
+        },
+        "hit": {
+          "state": "hit",
+          "file": "umbra-batlord/hit.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 4,
+          "rows": 4,
+          "frameCount": 16,
+          "fps": 18,
+          "loop": false,
+          "atlasWidth": 1280,
+          "atlasHeight": 1280
+        },
+        "death": {
+          "state": "death",
+          "file": "umbra-batlord/death.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 6,
+          "rows": 4,
+          "frameCount": 24,
+          "fps": 12,
+          "loop": false,
+          "atlasWidth": 1920,
+          "atlasHeight": 1280
+        }
+      },
+      "updatedAt": "2026-12-23T09:09:19.705278+00:00",
+      "portraitFile": "umbra-batlord/portrait.png"
+    },
+    "magma-colossus": {
+      "id": "magma-colossus",
+      "states": {
+        "idle": {
+          "state": "idle",
+          "file": "magma-colossus/idle.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 6,
+          "rows": 6,
+          "frameCount": 36,
+          "fps": 12,
+          "loop": true,
+          "atlasWidth": 1920,
+          "atlasHeight": 1920
+        },
+        "attack": {
+          "state": "attack",
+          "file": "magma-colossus/attack.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 6,
+          "rows": 4,
+          "frameCount": 24,
+          "fps": 16,
+          "loop": false,
+          "atlasWidth": 1920,
+          "atlasHeight": 1280
+        },
+        "hit": {
+          "state": "hit",
+          "file": "magma-colossus/hit.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 4,
+          "rows": 4,
+          "frameCount": 16,
+          "fps": 18,
+          "loop": false,
+          "atlasWidth": 1280,
+          "atlasHeight": 1280
+        },
+        "death": {
+          "state": "death",
+          "file": "magma-colossus/death.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 6,
+          "rows": 4,
+          "frameCount": 24,
+          "fps": 12,
+          "loop": false,
+          "atlasWidth": 1920,
+          "atlasHeight": 1280
+        }
+      },
+      "updatedAt": "2026-12-23T09:09:19.705787+00:00",
+      "portraitFile": "magma-colossus/portrait.png"
+    },
+    "prism-kitsune": {
+      "id": "prism-kitsune",
+      "states": {
+        "idle": {
+          "state": "idle",
+          "file": "prism-kitsune/idle.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 6,
+          "rows": 6,
+          "frameCount": 36,
+          "fps": 12,
+          "loop": true,
+          "atlasWidth": 1920,
+          "atlasHeight": 1920
+        },
+        "attack": {
+          "state": "attack",
+          "file": "prism-kitsune/attack.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 6,
+          "rows": 4,
+          "frameCount": 24,
+          "fps": 16,
+          "loop": false,
+          "atlasWidth": 1920,
+          "atlasHeight": 1280
+        },
+        "hit": {
+          "state": "hit",
+          "file": "prism-kitsune/hit.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 4,
+          "rows": 4,
+          "frameCount": 16,
+          "fps": 18,
+          "loop": false,
+          "atlasWidth": 1280,
+          "atlasHeight": 1280
+        },
+        "death": {
+          "state": "death",
+          "file": "prism-kitsune/death.png",
+          "frameWidth": 320,
+          "frameHeight": 320,
+          "cols": 6,
+          "rows": 4,
+          "frameCount": 24,
+          "fps": 12,
+          "loop": false,
+          "atlasWidth": 1920,
+          "atlasHeight": 1280
+        }
+      },
+      "updatedAt": "2026-12-23T09:09:19.705787+00:00",
+      "portraitFile": "prism-kitsune/portrait.png"
+    }
+  }
+}

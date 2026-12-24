@@ -1,0 +1,26 @@
+{
+  "name": "墨攻",
+  "id": "com.mogong.desktop",
+  "version": "1.0.0",
+  "build": 1,
+  "icon": "icon.png",
+  "entry": "App.tsx",
+  "appearance": "light",
+  "window": {
+    "titleBar": {
+      "style": "hidden",
+      "height": 38
+    },
+    "frame": "default",
+    "backdrop": "none"
+  },
+  "locales": [
+    "zh-CN",
+    "en-US"
+  ],
+  "macos": {
+    "infoPlist": {
+      "LSApplicationCategoryType": "public.app-category.education"
+    }
+  }
+}
